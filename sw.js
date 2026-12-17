@@ -1,5 +1,0 @@
-const CACHE='green-ant-shell-v10-pwa-5-fullbleed-reset';
-const SHELL=['./index.html','./manifest.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png'];
-self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(CACHE);await c.addAll(SHELL.map(u=>new Request(u,{cache:'reload'})));await self.skipWaiting()})()));
-self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('green-ant-shell-')&&k!==CACHE)await caches.delete(k);await self.clients.claim()})()));
-self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==self.location.origin)return;const u=new URL(e.request.url);if(e.request.mode==='navigate'&&(u.pathname===new URL('./',self.location.href).pathname||u.pathname===new URL('./index.html',self.location.href).pathname)){e.respondWith((async()=>{const c=await caches.open(CACHE);return await c.match('./index.html')||fetch(e.request)})());return}if(SHELL.some(p=>new URL(p,self.location.href).href===u.href)){e.respondWith((async()=>await caches.match(e.request)||fetch(e.request))())}});
